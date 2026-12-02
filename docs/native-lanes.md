@@ -72,3 +72,42 @@ Write `.coord/` plan, packet, or checkpoint files and run
 Otherwise the lane table lives in the conversation, and no plan, packet, or
 checkpoint is written to `.coord/`. A memory proposal may still be written to
 `.coord/memory-proposals/`; applying it needs harness mode's signed approval.
+
+## Antigravity IDE native /swarm adapter
+
+Antigravity IDE maps the same public roles onto its native `/swarm` message board
+and worker primitives (`swarm`, `post_message`, `read_board`, `swarm_wait`):
+
+| Role | Antigravity `/swarm` mechanism | Notes |
+|---|---|---|
+| `primary-agent` | Swarm coordinator | Owns the board roster, worker briefs, merge/PR acceptance, and the final user response. |
+| `delegated-executor` | `/swarm` worker or subagent | Added via `swarm{action: "add"}` (or `invoke_subagent` for single-step tasks); works on its assigned slice and posts `@coordinator [done]` with results. |
+| `reviewer` | Independent read-only verifier worker | Keeps `workspace: "inherit"` (default) and never authors the candidate diff it verifies. |
+| `synthesizer` | Coordinator final summary | Reconciles verified worker outputs into the final report without inventing unverified claims. |
+
+### Workspace root isolation boundary
+
+`workspace: "share"` (working-copy clone) and `workspace: "branch"` (isolated
+branch clone) isolate **only the IDE workspace's own Git repository**. Never
+assume that launching `/swarm` with `share` or `branch` from an umbrella or
+scratch directory isolates external paths outside the opened repo—workers
+targeting external repositories would still mutate the shared disk location.
+When isolating concurrent writers:
+
+- Open the IDE directly at the target Git repository root before spawning
+  `workspace: "share"` or `workspace: "branch"` workers, **or**
+- Assign each writing worker one disjoint standalone repository path when
+  coordinating across separate repositories.
+
+Read-only verification workers keep `workspace: "inherit"` and land no changes.
+Land or review a `share`/`branch` worker's work before calling
+`swarm{action: "kill"}`, because `kill` permanently deletes its isolated
+workspace.
+
+### Harness opt-in boundary
+
+Native `/swarm` follows the same `.coord/` opt-in boundary above: keep transient
+coordination state (roster, briefs, handoffs, and completion receipts) on the
+`/swarm` message board without writing `.coord/` plan, packet, or checkpoint
+files unless multi-session handoff, an unattended loop, checkpoint resume, a
+signed human gate, or `AGENT_COLLAB_POLICY` requires harness mode.
