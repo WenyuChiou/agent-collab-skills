@@ -19,8 +19,8 @@ raw scientific evidence, or security findings.
 - Put a return cap in every brief: status, short summary, files changed,
   checks run, risks, blockers. Long output goes to a file and the lane returns
   the path. Raw logs, transcripts, and full diffs never come back inline.
-- Reading lanes return conclusions with `file:line` references, not file
-  dumps. Name exact files and line ranges in the brief.
+- Reading lanes return claims with a source, precise locator (page, table
+  or `file:line`) and limits. Name exact files and line ranges where applicable.
 - Choose model tiers before launch: a cheap tier for mechanical lanes (pattern
   edits, scaffolds, bulk reads), a strong tier for review, verdicts,
   root-cause analysis, security, and governance. Never switch a lane's model
@@ -45,6 +45,11 @@ Only decision-relevant material:
 
 Keep raw logs and complete artifacts at their paths. Include a short failure
 excerpt only when the next action needs it.
+
+Before sharing a brief, excerpt, evidence path or workspace with another
+recipient, verify that existing authorization covers the data and recipient.
+Exclude secrets and unnecessary identifiers. Keep unauthorized material local
+and isolate approved extracts from the rest of the workspace.
 
 ## Before context runs out
 

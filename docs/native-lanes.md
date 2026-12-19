@@ -44,11 +44,16 @@ tier. A lane's model is never switched silently after a failure.
 
 ## Return caps
 
+Limit shared briefs and workspaces to what the recipient is authorized to see.
+This applies to external delegates and shared boards, including read-only
+reviews. Isolate approved extracts or keep restricted work local.
+
 Every brief ends with the return contract from `agent-task-splitter`: status,
 short summary, files changed, checks run, risks, blockers, with long material
 written to a file and returned as a path. Workflow lanes can enforce this
-with a `schema`. Reading lanes return conclusions with `file:line`
-references, not file contents.
+with a `schema`. Reading lanes return claims with source locators such as
+a page, table or `file:line`. Required command checks still need their
+command, exit code and a bounded excerpt of actual output.
 
 ## Commit boundaries
 

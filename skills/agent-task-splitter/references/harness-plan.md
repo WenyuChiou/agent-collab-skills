@@ -97,18 +97,20 @@ autonomously.
     - May write: <paths>
     - Must not touch: <paths>
     - External actions: <none or explicit authorization>
+    - Sharing: <authorized recipient, material and workspace scope>
 
     ## Acceptance
-    - <runnable or objective criterion>
+    - <required or optional, criterion, evidence, reviewer if needed>
 
     ## Return contract
     - status
     - concise summary
     - files_changed
     - tests_run
-    - evidence_refs
+    - evidence_refs (command, exit code and actual output excerpt for commands,
+      claim, source and precise locator for source checks)
     - baseline/candidate references bound to this task and run/attempt
-    - change-required or permitted-unchanged result, with criterion evidence
+    - change-required, read-only or permitted-unchanged result, with criterion evidence
     - risks
     - blockers
 

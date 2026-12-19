@@ -1,12 +1,12 @@
 ---
 name: agent-acceptance-gate
-description: Use when about to commit or push a diff that touches two or more locale variants of one file stem, adds catalog or listing entries, states benchmark numbers, release dates, or licenses for named frontier models, or merges output from any subagent or delegate. Reconciles the lane results, runs the matching preset, and returns PASS, CONDITIONAL PASS, or FAIL with evidence.
+description: Use when combining findings from independent reviewers, merging subagent or delegate results, or about to commit or push a diff that touches two or more locale variants of one file stem, adds catalog or listing entries, or states benchmark numbers, release dates, or licenses for named frontier models. Reconciles the lane results, runs the matching preset, and returns PASS, CONDITIONAL PASS, or FAIL with evidence.
 ---
 
 # agent-acceptance-gate
 
-The read-only check between "the lanes are done" and "commit or push". It
-reconciles results, runs the triggered presets, and returns a verdict. It
+This read-only check runs before reporting a combined finding or shipping
+a change. It reconciles results, runs triggered presets and returns a verdict. It
 never merges, commits, retries, or turns a decline, cancellation, timeout, or
 failure into success. Since 0.6.0 it includes the former
 `agent-output-reconciler`.
@@ -18,7 +18,7 @@ failure into success. Since 0.6.0 it includes the former
   example from the `aim-higher` skill): the merged result is checked against
   them, not only against each lane's own criteria;
 - each lane's returned summary, evidence paths, and log paths;
-- the merged diff and the project's verification commands;
+- the combined claims and sources or merged diff, and any required commands;
 - in harness mode, the `TaskCheckpoint` and latest `PolicyDecision`;
 - prior human decision records, if any.
 
@@ -46,9 +46,12 @@ report it. Do not infer missing policy values.
    or wrong-task evidence stays unverified. Account for pre-existing dirty
    state and parallel writers before attributing a change. File times alone
    cannot prove or disprove success.
-5. Re-run claimed checks or verify their evidence. A "success" with no
-   evidence is unverified, and so is a lane return that does not quote its
-   acceptance command's actual output.
+5. Verify each declared criterion. Command checks require the exact command,
+   exit code and bounded excerpt of actual output. A source check requires a
+   claim, source and precise locator. Inspect the cited passage for support,
+   limitations or contrary evidence. Keep semantic judgments pending until
+   the named human or qualified independent reviewer records a decision.
+   A citation never substitutes for a required command or vice versa.
 6. List file collisions, contradictory findings, incompatible assumptions, and
    dependency-order violations.
 
@@ -73,17 +76,16 @@ adversarially and quote the passages that disagree.
 
 ## Step 3: Verify and decide
 
-1. Run each lane's acceptance criteria and the merge-level verification
-   command on the merged result. Never invent missing criteria; mark manual
-   checks as manual.
+1. Apply all lane and combined criteria to the final result, including each
+   required command. Record manual checks as such. Never invent criteria.
 2. Check unresolved high-severity risks and reconciliation blockers.
 3. For external facts, cite authoritative sources and say whether each was
    verified locally.
 4. Harness mode: evaluate the policy after the gate cycle and write a new
    immutable acceptance record. Never overwrite a prior run or human
    decision.
-5. Native mode: put the verdict and its evidence in the conversation or the
-   PR body.
+5. Native mode: give the verdict and decisive evidence in the conversation.
+   Include them in a PR only within existing sharing authorization.
 
 All numeric budgets and retry limits come from the canonical policy in harness
 mode or from the host in native mode. This skill and its presets do not copy
@@ -91,11 +93,22 @@ default values.
 
 ## Verdicts
 
-- `PASS`: every required check passed and no blocker remains. Technically
-  acceptable; not authorization to merge.
-- `CONDITIONAL PASS`: deterministic checks passed, but an explicit human
-  action, a degraded optional check, or a documented non-blocking condition
-  remains.
+Treat all reviewers as required unless designated optional before launch.
+Apply the strictest applicable verdict. An unresolved factual contradiction that
+changes the conclusion blocks the affected claim even if an optional reviewer
+raised it. Preserve both sources, explain the impact and identify the check
+that would resolve it. Keep independently verified findings available.
+
+| Review outcome | Required reviewer | Optional reviewer |
+|---|---|---|
+| Missing, null, failed, declined, cancelled or timed out | FAIL | CONDITIONAL PASS |
+| Incomplete evidence for the assigned review | FAIL | CONDITIONAL PASS |
+| Unresolved contradiction affecting the conclusion | FAIL | FAIL |
+
+- `PASS`: all checks passed and no blocker remains. This is technical
+  acceptance only. Merge requires its own authority.
+- `CONDITIONAL PASS`: all required checks passed, but a human action,
+  a degraded optional check or a documented non-blocking condition remains.
 - `FAIL`: any required criterion, scope, policy, evidence, preset, or blocker
   check failed.
 
@@ -109,10 +122,28 @@ affected action.
 
 ## Output
 
+### User summary
+
+Lead with the verdict and what the evidence supports. State what is still
+uncertain and why it matters, then give the next check or decision if needed.
+Keep material disagreements, failed reviews and safety concerns visible.
+Link the decisive evidence where sharing is authorized.
+
+Example with fictional data
+
+> FAIL — Table 2 reports an association. The required methods review timed
+> out, so the causal claim remains unverified. Check the study design before
+> using that wording.
+
+### Acceptance record
+
+Keep the detail below in the harness record or the native host's review
+context. Show it on request within the recipient's authorized scope.
+
 - verdict;
 - per-lane status and criterion results, including filtered or missing lanes;
 - scope and preset results;
-- commands with exit codes, bounded excerpts, and artifact paths;
+- command receipts or claims with source locators, and artifact paths;
 - risks, degraded checks, and blockers;
 - pending or recorded human decision reference;
 - in harness mode, also the run ID, timestamp, plan, checkpoint, and policy

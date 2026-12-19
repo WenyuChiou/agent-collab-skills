@@ -9,7 +9,7 @@ Route by collaboration need, not by provider name.
 | A durable decision may be useful later | `agent-context-budget` (Durable decisions) | memory proposal, never a direct canonical write |
 | An unattended multi-cycle loop under a configured policy | `agent-context-budget` ([harness loop](../skills/agent-context-budget/references/harness-loop.md)) | cycle evidence and PolicyDecision |
 | A consequential trade-off has two plausible positions | `agent-debate` | opposed reviews and a pending human decision |
-| Before commit or push: merged lane output, locale variants, catalog entries, or frontier-model benchmark claims | `agent-acceptance-gate` | reconciliation plus an immutable technical verdict |
+| Combining independent reviews or lane output, or preparing to commit locale variants, catalog entries or frontier-model benchmark claims | `agent-acceptance-gate` | concise verdict and evidence, with an immutable record in harness mode |
 
 `agent-output-reconciler`, `agent-shared-memory`, and `agent-plan-act-reflect`
 are redirect stubs in 0.6.0 and are removed in 0.7.0; see
@@ -31,8 +31,8 @@ blockers; the harness does not silently switch models.
 ## Direct work versus collaboration
 
 Use direct work for a single bounded action with no retry loop, independent
-review, or resume requirement. Add the harness when work includes spawns,
-retries, multiple result streams, checkpoints, or a human decision gate.
+review, or resume requirement. In-session collaboration normally uses native
+mode. See [when to invoke](when-to-invoke.md) for the harness triggers.
 
 For open-ended research, let the researcher return prose and sources. Use a
 no-tool synthesizer afterward if a structured packet is needed. Do not force

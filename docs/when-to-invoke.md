@@ -10,8 +10,8 @@ single-turn work does not cover.
 - when launching parallel or background lanes, or when a result or handoff
   would crowd the primary context: `agent-context-budget`;
 - when a consequential decision has two plausible options: `agent-debate`;
-- before committing or pushing merged lane output, or a diff that triggers a
-  preset: `agent-acceptance-gate`.
+- when combining independent reviews or lane output, or before committing
+  or pushing a diff that triggers a preset: `agent-acceptance-gate`.
 
 ## Native or harness mode
 

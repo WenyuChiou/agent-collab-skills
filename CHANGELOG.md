@@ -13,17 +13,17 @@ exit codes, and policy/checkpoint semantics are unchanged.
 
 - The marketplace lists `aim-higher`, a separate and optional planning skill
   from its own repository. Nothing in this bundle requires it.
-- `agent-task-splitter` briefs carry the goal the lane serves and the
-  decisions already made (copied word for word), and a lane's return must
-  include the acceptance command and the last lines of its actual output.
-  When a plan header exists (for example from `aim-higher`), its lines are
-  copied into the brief instead of rewritten.
+- `agent-task-splitter` briefs carry the goal and authorized decisions from
+  the plan header. Command checks require the command, exit code and actual
+  output excerpt. Source reviews require a claim, source and precise locator.
 - `agent-task-splitter` drift guard: check each return against its brief when
   it arrives. A delegated run that departs from the brief's steps is drift even
   when its own checks pass.
-- `agent-acceptance-gate` checks the merged result against the job's stated
-  outcome and outside check when a plan header exists, and treats a lane
-  return without its acceptance command's actual output as unverified.
+- `agent-acceptance-gate` checks the combined result against the stated outcome
+  and outside check. It separates the user verdict from the review record and
+  distinguishes required and optional reviewers. Native review uses in-session
+  briefs. Material contradictions block the affected claim in either mode.
+- Check sharing scope before delegation and defer incomplete debates.
 
 ## [0.6.0] - 2026-10-16
 

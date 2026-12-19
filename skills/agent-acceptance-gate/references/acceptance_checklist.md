@@ -5,12 +5,16 @@ failure, but retain evidence from completed checks.
 
 ## 1. Contract existence
 
-For every task, verify:
+Check the declared role, required or optional status, explicit result and
+required evidence for each task. The mode determines the coordination inputs.
 
-- task packet and declared role exist;
-- checkpoint and policy decision validate;
-- result status is explicit;
-- required result, evidence, and log references exist.
+| Mode | Required coordination inputs |
+|---|---|
+| Native | In-session lane table and briefs |
+| Harness | Plan, task packets for non-inline lanes, validated checkpoint and policy decision |
+
+For a standalone preset with no delegated work, check the triggering diff
+and project criteria. Do not invent lanes.
 
 Missing artifacts are failures unless the plan explicitly marks them optional.
 Declined, cancelled, timeout, degraded, and failed are not aliases for success.
@@ -35,6 +39,9 @@ Classify each declared criterion:
 - command: run the exact command and record exit code;
 - file/content: verify existence and required content;
 - structure/schema: use the project validator or an AST/schema check;
+- source: verify the claim at the cited page, table, section or file line.
+  Record what the passage actually supports and any limits on interpretation.
+  A title, abstract or search snippet alone cannot verify full-text details.
 - semantic/manual: mark pending until the named human or qualified reviewer
   records a decision.
 
@@ -62,7 +69,7 @@ For claim verification, distinguish:
 - not found;
 - not applicable.
 
-## 6. Policy
+## 6. Policy (harness mode only)
 
 Use `agent-collab policy evaluate` with the current policy and checkpoint. Do
 not reproduce policy numbers in the acceptance report. Record policy ID, hash,
@@ -77,8 +84,9 @@ the plan's stated disposition.
 
 ## 8. Immutable evidence and human decision
 
-Each gate run creates a new acceptance record. A later human decision appends a
-separate record containing:
+Each harness gate run creates a new acceptance record. Native mode keeps the
+verdict and evidence in the host review context. A later human decision appends
+a separate record containing:
 
 - gate;
 - actor;
@@ -90,7 +98,7 @@ separate record containing:
 Do not edit an earlier acceptance record or memory event. Human approval may
 authorize a documented exception; it does not falsify the underlying evidence.
 
-## Acceptance record skeleton
+## Harness acceptance record skeleton
 
 ```markdown
 # Acceptance evidence — <run-id>

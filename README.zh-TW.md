@@ -40,7 +40,9 @@ flowchart LR
 | `agent-task-splitter` | 即將針對同一目標啟動 2 個以上 subagent、workflow lane 或 delegate | 啟動前先定義一張 lane 表：角色、model 等級、互不重疊的可寫路徑、有界任務書與合併驗收步驟。 |
 | `agent-context-budget` | 啟動平行／背景通道，或輸出／handoff 超過簡短摘要 | 限制回傳大小（摘要內嵌、細節給路徑）、機械子任務降階省額度，將重要決策寫為 proposal。 |
 | `agent-debate` | 重大決策有兩個都合理的選項 | 由兩位立場對立的 reviewer 檢視相同證據並訂明回合上限；綜合結論交給人類裁決，不以投票決定事實。 |
-| `agent-acceptance-gate` | 準備 commit／push 合併產出、多語文件、catalog 或前沿模型宣稱 | 對帳各路結果（保留失敗）、執行對應檢查，並輸出不可變的 PASS／CONDITIONAL PASS／FAIL 證據。 |
+| `agent-acceptance-gate` | 彙整獨立審查或委派結果，或準備 commit／push 多語文件、catalog 或前沿模型宣稱 | 先說明 PASS／CONDITIONAL PASS／FAIL、關鍵證據與未解問題。審查紀錄保留失敗情形與完整檢查結果。 |
+
+委派前先確認每位接收者獲准存取哪些資料。缺少必要審查時，相關主張無法通過驗收。若只缺少選配審查，最多只能給 CONDITIONAL PASS。
 
 轉址 stub（將於 `0.7.0` 移除，見 [0.6 遷移指南](docs/migration-0.6.md)）：
 `agent-output-reconciler` → `agent-acceptance-gate`；`agent-shared-memory` → `agent-context-budget`；`agent-plan-act-reflect` → 已併入 `agent-context-budget`。
