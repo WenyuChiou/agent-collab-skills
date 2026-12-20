@@ -38,7 +38,11 @@ Each skill triggers on a concrete coordination situation:
 | `agent-task-splitter` | Running 2+ subagents, workflow lanes, or delegates on one goal | Build one lane table with role, model tier, disjoint write scopes, bounded briefs, and merge verification before launch. |
 | `agent-context-budget` | Launching parallel lanes or returning large outputs/handoffs | Cap inline returns (summary inline, detail by path), use cheap tiers for mechanical lanes, and record durable decisions as proposals. |
 | `agent-debate` | A consequential decision has two plausible options | Run two opposed reviewers on the same evidence with an explicit round cap; send synthesis to the human (never decide truth by vote). |
-| `agent-acceptance-gate` | Committing/pushing merged lane output, locales, catalogs, or frontier-model claims | Reconcile results (preserving failures), run the triggered checks, and emit immutable PASS / CONDITIONAL PASS / FAIL evidence. |
+| `agent-acceptance-gate` | Combining independent reviews or delegated results, or preparing to commit or push locales, catalogs or frontier-model claims | Show PASS / CONDITIONAL PASS / FAIL, the decisive evidence and any open issue. Retain failures and detailed checks in the review record. |
+
+Before delegating, check which materials each recipient may access. A missing
+required reviewer blocks the claim. If only an optional review is missing, the
+best possible verdict is CONDITIONAL PASS.
 
 Legacy redirect stubs (removed in `0.7.0`, see [0.6 migration](docs/migration-0.6.md)):
 `agent-output-reconciler` → `agent-acceptance-gate`; `agent-shared-memory` → `agent-context-budget`; `agent-plan-act-reflect` → deprecated into `agent-context-budget`.

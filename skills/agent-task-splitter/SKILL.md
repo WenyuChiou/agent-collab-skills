@@ -53,8 +53,9 @@ Rules:
    strong tier.
 3. Write scopes are disjoint. Two parallel writers never own the same file.
    If scopes might touch, isolate the writers or run them in sequence.
-4. Every lane has at least one runnable or objectively checkable acceptance
-   criterion.
+4. Give each lane an objective acceptance criterion. Treat it as required
+   unless explicitly marked optional before launch. Name any independent
+   reviewer needed to judge a claim.
 5. Every lane has a capped return: a short summary plus file paths, never raw
    logs or full diffs. `agent-context-budget` covers sizing.
 6. A lane cannot approve its own output. Author and reviewer are different
@@ -68,12 +69,19 @@ helps when a task could fit more than one role or DAG shape.
 Write down, before any lane starts:
 
 - who merges the results (normally the primary-agent) and in what order;
-- the verification command run on the merged result, not only per lane;
+- how to verify the combined result, including any required command;
 - which `agent-acceptance-gate` presets the merged diff will trigger;
 - commit boundaries: one reviewed commit per writing lane, or one commit
   after the merged result passes. Read-only lanes need no commit.
 
 ## Brief per lane
+
+Before sharing with a delegate or board, check that existing authorization
+covers the recipient, data and accessible workspace. Read-only access still
+shares information. Include only necessary, authorized material. Keep secrets
+out of briefs and logs. If private drafts, participant details or other
+restricted data would be exposed, isolate approved extracts or keep that work
+local. Report a blocked handoff if it remains necessary.
 
     # Lane <id>: <one bounded deliverable>
     Repo/worktree: <absolute path>
@@ -87,20 +95,21 @@ Write down, before any lane starts:
     May write: <paths>
     Must not touch: <paths>
     External actions: none unless named here.
-    Edits required: yes | unchanged output allowed because <reason>
+    Edits: required | read-only | unchanged allowed because <reason>
 
     Goal this lane serves: <the outcome of the whole job, one line>
     Already decided (do not reopen): <decisions, copied word for word>
 
-    Acceptance: <runnable check>
-    Return (capped): status; short summary; files changed; the acceptance
-    command and the last lines of its actual output; other checks run and
-    results; risks; blockers. Put long output in a file and return its path.
+    Acceptance: <required or optional, criterion, evidence, reviewer if needed>
+    Return (capped): status, summary, files changed, checks, risks, blockers.
+    Command checks need the command, exit code and last lines of actual output.
+    Source checks need the claim, source, precise locator and limitations.
+    Link long evidence by path.
 
 If the job already has a plan header (for example from the `aim-higher`
 skill), copy its outcome, outside check, not-doing and already-decided lines
-into these fields instead of rewriting them. Without one, fill the fields
-yourself.
+only when authorized for that recipient. Omit out-of-scope material.
+Without a header, fill the fields yourself.
 
 ## Drift guards
 
@@ -112,10 +121,9 @@ yourself.
 - State whether edits are required. A lane that reports success without
   changing its required files has failed unless the brief allowed unchanged
   output.
-- Check each return against its brief when it arrives, not only at the end: a
-  "done" without the acceptance command's actual output stays unverified, and
-  a result that departs from the brief's steps or decided items is drift even
-  when its own checks pass.
+- Check each return against its brief on arrival. Missing criterion evidence
+  stays unverified. Departures from agreed steps or decisions are drift even
+  when the lane's checks pass.
 - Missing, null, failed, declined, cancelled, and timed-out lanes stay
   non-success. Filter them out of synthesis but keep their records.
 - Agent agreement never replaces running the checks.
@@ -137,6 +145,6 @@ see [migration 0.4](../../docs/migration-0.4.md).
 
 ## Output
 
-Return the lane table, each brief (or its path), the ready lanes in launch
-order, and the merge-and-verify step. Do not launch lanes from this skill and
-do not turn a planning-only request into implementation.
+Give the host the lane table, briefs or paths, launch order and verification
+step. Lead the user reply with the expected outcome and any blocker. Show the
+full plan when requested. This skill plans only and never launches lanes.

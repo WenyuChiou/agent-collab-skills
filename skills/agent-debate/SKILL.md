@@ -23,7 +23,9 @@ preference, or a decision an authorized human already made.
 1. Write one evidence packet: the decision and who owns it, the two
    positions as testable statements, shared evidence paths, and the criteria
    for judging. Template: [references/debate_protocol.md](references/debate_protocol.md).
-2. Launch two `reviewer` lanes in parallel, one position each, both on a
+2. Check that both reviewers are authorized to receive the packet and access
+   its sources. Use only necessary material. Keep restricted data local.
+   Launch two `reviewer` lanes in parallel, one position each, both on a
    strong model tier, both read-only, both with the same packet. Each argues
    the strongest form of its side and cites evidence.
 3. State the round cap before launch and stop there. A rebuttal round, if
@@ -34,6 +36,12 @@ preference, or a decision an authorized human already made.
    disagreement.
 
 ## Synthesis
+
+Both reviews are required. If either is missing or lacks usable evidence,
+label the debate incomplete and defer the recommendation. Surface verified
+facts and the missing check. Never describe a single review as agreement.
+Lead with the decision, decisive evidence and unresolved trade-off. Keep
+the detailed comparison available for the authorized decision maker.
 
 The primary-agent, or a separate `synthesizer` with no search tools, writes:
 

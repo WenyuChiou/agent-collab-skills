@@ -15,10 +15,11 @@ size limits; this template defines content, not numeric budgets.
 ## Task inventory
 
 ### <task-id> — <role> — <slug>
-- **Status:** success / degraded / failed / cancelled / declined / missing
+- **Requirement:** required / optional (as declared before launch)
+- **Status:** success / degraded / failed / cancelled / declined / timeout / missing / null
 - **Scope:** <declared scope>
 - **Files changed:** <paths or none>
-- **Evidence:** <test, artifact, result, and log references>
+- **Evidence:** <command receipt or claim with source and precise locator, as applicable>
 - **Risks:** <risks or none reported>
 - **Verification:** verified / partially verified / unverified
 
@@ -32,7 +33,7 @@ size limits; this template defines content, not numeric budgets.
 - <shared conclusion> — <evidence references>
 
 ### Contradictions
-- <claim A versus claim B> — <evidence on each side and unresolved question>
+- <claim A versus claim B> — <evidence on each side, impact and next check>
 
 ### File and dependency conflicts
 - <path or dependency> — <conflict and safe next action>
@@ -54,7 +55,7 @@ size limits; this template defines content, not numeric budgets.
 Rules:
 
 - Count tasks by role, never by provider.
-- Preserve failed, declined, cancelled, and missing states.
+- Preserve each status, including timeout and null, and its effect on the claim.
 - Cite artifacts by path or immutable reference instead of pasting raw logs.
 - A recommendation is not an acceptance decision.
 - Do not append the report to canonical memory; create a proposal if a durable
