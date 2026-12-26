@@ -22,9 +22,9 @@ STUB_REMOVAL_VERSION = "0.7.0"
 # user request.
 ACTIVE = {
     "agent-task-splitter": (8192, ("subagents", "model tier", "disjoint", "merge")),
-    "agent-context-budget": (7168, ("subagents", "summary", "cheap model tier")),
+    "agent-context-budget": (7168, ("subagents", "summary", "signed human gate", "unattended loop")),
     "agent-debate": (4608, ("two plausible", "round cap")),
-    GATE: (8192, ("commit or push", "subagent", "PASS", "FAIL")),
+    GATE: (8192, ("commit or push", "subagent", "release dates", "licenses", "PASS", "FAIL")),
 }
 
 # Redirect stubs kept for one release: stub name -> skill that replaces it.
@@ -34,6 +34,8 @@ STUBS = {
     "agent-plan-act-reflect": "agent-context-budget",
 }
 STUB_MAX_BYTES = 1536
+# The loop alias links directly to its replacement reference.
+STUB_PAGES = {"agent-plan-act-reflect": "references/harness-loop.md"}
 
 PRESET_ROW = re.compile(r"^\|\s*(.+?)\s*\|\s*`([a-z0-9-]+)`\s*\|\s*$")
 REQUEST_ONLY = re.compile(
@@ -119,8 +121,9 @@ def check() -> list[str]:
             errors.append(f"{name}: stub is {size} bytes (cap {STUB_MAX_BYTES})")
         if STUB_REMOVAL_VERSION not in description:
             errors.append(f"{name}: stub description must name removal in {STUB_REMOVAL_VERSION}")
-        if target not in text:
-            errors.append(f"{name}: stub does not point to {target}")
+        page = STUB_PAGES.get(name, "SKILL.md")
+        if f"](../{target}/{page})" not in text or not (SKILLS / target / page).is_file():
+            errors.append(f"{name}: redirect link must point to {target}/{page}")
         if target not in ACTIVE:
             errors.append(f"{name}: stub target {target} is not an active skill")
 

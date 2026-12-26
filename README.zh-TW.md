@@ -38,7 +38,7 @@ flowchart LR
 | Skill | 使用時機 | 職責 |
 |---|---|---|
 | `agent-task-splitter` | 即將針對同一目標啟動 2 個以上 subagent、workflow lane 或 delegate | 啟動前先定義一張 lane 表：角色、model 等級、互不重疊的可寫路徑、有界任務書與合併驗收步驟。 |
-| `agent-context-budget` | 啟動平行／背景通道，或輸出／handoff 超過簡短摘要 | 限制回傳大小（摘要內嵌、細節給路徑）、機械子任務降階省額度，將重要決策寫為 proposal。 |
+| `agent-context-budget` | 啟動平行／背景通道，或輸出／handoff 超過簡短摘要 | 限制回傳大小（摘要內嵌、細節給路徑）、遵循宿主路由與明確指定的模型選擇，將重要決策寫為 proposal。 |
 | `agent-debate` | 重大決策有兩個都合理的選項 | 由兩位立場對立的 reviewer 檢視相同證據並訂明回合上限；綜合結論交給人類裁決，不以投票決定事實。 |
 | `agent-acceptance-gate` | 彙整獨立審查或委派結果，或準備 commit／push 多語文件、catalog 或前沿模型宣稱 | 先說明 PASS／CONDITIONAL PASS／FAIL、關鍵證據與未解問題。審查紀錄保留失敗情形與完整檢查結果。 |
 

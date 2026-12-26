@@ -1,6 +1,6 @@
 ---
 name: agent-context-budget
-description: Use when launching parallel or background subagents, or when a handoff, log, or result would be more than a short summary (roughly 2 KB). Caps return sizes (summary in the reply, detail by path), picks a cheap model tier for mechanical lanes, records durable decisions as proposals, and checkpoints or primes a fresh session before context runs out.
+description: Use when launching parallel or background subagents, preparing a long handoff or result (roughly 2 KB), proposing a durable decision, handling a signed human gate, or coordinating an unattended loop. Keep a short summary and evidence paths, propose durable decisions and preserve context across checkpoints.
 ---
 
 # agent-context-budget
@@ -21,10 +21,12 @@ raw scientific evidence, or security findings.
   the path. Raw logs, transcripts, and full diffs never come back inline.
 - Reading lanes return claims with a source, precise locator (page, table
   or `file:line`) and limits. Name exact files and line ranges where applicable.
-- Choose model tiers before launch: a cheap tier for mechanical lanes (pattern
-  edits, scaffolds, bulk reads), a strong tier for review, verdicts,
-  root-cause analysis, security, and governance. Never switch a lane's model
-  silently after a failure.
+- Follow the host's current routing policy and explicit model choices.
+  Check required capabilities and availability at launch. Report an unavailable
+  choice or missing reviewer and keep that lane pending. Never silently switch.
+- In harness mode keep inline results strictly below the effective
+  `max_child_result_words`. Equality triggers the limit. Preserve the full
+  result by path and follow the evaluator's decision if the limit is reached.
 - Background lanes notify on completion. Keep working and read the result
   then; do not poll.
 - For a follow-up, continue the lane that already holds the context instead
@@ -84,7 +86,7 @@ Full schema and apply rules:
 ## Harness mode
 
 Applies when `AGENT_COLLAB_POLICY` is configured, or a round spans sessions or
-tools, runs unattended, or must resume.
+tools, runs unattended, must resume, or needs a signed human gate.
 
 1. Validate:
 

@@ -47,6 +47,7 @@ read-only role does not need to manufacture an edit.
       - id: T1
         role: primary-agent
         slug: define-contract
+        task_packet: ".ai/task_001_define-contract.md"
         description: "Freeze the public contract."
         depends_on: []
         files_in_scope: ["docs/contract.md"]
@@ -56,6 +57,7 @@ read-only role does not need to manufacture an edit.
       - id: T2
         role: delegated-executor
         slug: implement-contract
+        task_packet: ".ai/task_002_implement-contract.md"
         description: "Implement the approved contract."
         depends_on: [T1]
         files_in_scope: ["src/**", "tests/**"]
@@ -65,12 +67,16 @@ read-only role does not need to manufacture an edit.
       - id: T3
         role: reviewer
         slug: review-candidate
+        task_packet: ".ai/task_003_review-candidate.md"
         description: "Review the stable T2 candidate."
         depends_on: [T2]
         files_in_scope: []
         files_out_of_scope: ["**/*"]
         success_criteria:
           - "verdict is PASS, FAIL, or NEEDS_HUMAN with evidence"
+
+Plan schema v2 is distinct from the checkpoint version. Pair the checkpoint
+with its matching policy version. Keep host model choices outside the plan.
 
 Omit `policy_ref` and `checkpoint_ref` only when the plan cannot spawn or loop
 autonomously.
