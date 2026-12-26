@@ -187,3 +187,30 @@ def test_one_hundred_synthetic_context_recoveries_keep_cumulative_usage():
         assert s["totals"]["tool_calls"] == (index + 1) * 2
     assert s["slice_id"] == 100 and s["totals"]["cycle"] == 300
     assert s["totals"]["cost_microusd"] is None
+
+
+def test_cli_refreshes_decision_at_child_return_boundary(tmp_path):
+    """Consume real evaluator output at the same path, including exact equality."""
+    import json
+    from contextlib import redirect_stdout
+    from agent_collab_harness.cli import main
+
+    rule = goal_policy(policy())
+    threshold = rule["base_policy"]["limits"]["max_child_result_words"]
+    policy_path = tmp_path / "policy.json"
+    policy_path.write_text(json.dumps(rule), encoding="utf-8")
+    state_path = tmp_path / "checkpoint.json"
+    report = tmp_path / "decision.json"
+    args = ["policy", "evaluate", "--policy", str(policy_path),
+            "--checkpoint", str(state_path), "--json"]
+    for words, code, decision in [(threshold - 1, 0, "continue"), (threshold, 3, "checkpoint")]:
+        state = new_goal(checkpoint(child_result_words=words), goal_id="boundary", next_step="verify")
+        state_path.write_text(json.dumps(state), encoding="utf-8")
+        with report.open("w", encoding="utf-8") as output, redirect_stdout(output):
+            result = main(args)
+        assert result == code
+        actual = json.loads(report.read_text(encoding="utf-8"))
+        assert actual["decision"] == decision
+        assert actual["spawn_allowed"] is (code == 0)
+    assert actual["scope"] == "action"
+    assert "context_compaction_required" in actual["reasons"]

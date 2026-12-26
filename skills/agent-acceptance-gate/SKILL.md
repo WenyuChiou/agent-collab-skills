@@ -76,8 +76,9 @@ adversarially and quote the passages that disagree.
 
 ## Step 3: Verify and decide
 
-1. Apply all lane and combined criteria to the final result, including each
-   required command. Record manual checks as such. Never invent criteria.
+1. Apply lane and combined criteria to the final result, including required
+   commands. Use the [checklist](references/acceptance_checklist.md) for
+   refresh or regression claims. Label manual checks. Never invent criteria.
 2. Check unresolved high-severity risks and reconciliation blockers.
 3. For external facts, cite authoritative sources and say whether each was
    verified locally.

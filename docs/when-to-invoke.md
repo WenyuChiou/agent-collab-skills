@@ -7,7 +7,7 @@ single-turn work does not cover.
 
 - before two or more lanes (subagents, workflow lanes, delegates) run on one
   goal: `agent-task-splitter`;
-- when launching parallel or background lanes, or when a result or handoff
+- for a signed human gate, parallel or background lanes, or when a result or handoff
   would crowd the primary context: `agent-context-budget`;
 - when a consequential decision has two plausible options: `agent-debate`;
 - when combining independent reviews or lane output, or before committing
@@ -50,7 +50,7 @@ Run `agent-acceptance-gate` with:
 
 - `multi-locale-mirror-sync` for multiple locale variants;
 - `catalog-entry-add` for new catalog entries;
-- `fact-check-frontier-models` for model-and-benchmark claims.
+- `fact-check-frontier-models` for named models with benchmark, release date or license claims.
 
 These presets complement independent review. They do not authorize merge or
 substitute for authoritative sources.

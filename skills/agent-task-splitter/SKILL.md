@@ -1,6 +1,6 @@
 ---
 name: agent-task-splitter
-description: Use when about to run two or more subagents, workflow lanes, or delegated CLI executors on one goal. Gives each lane a role, a pinned model tier, a disjoint file scope, a bounded brief, and a capped return, and fixes the merge and verification step before launch. Not for research-domain routing that owns .research, .paper, Zotero, Obsidian, or NotebookLM workflows; use research-hub-multi-ai for those.
+description: Use when about to run two or more subagents, workflow lanes, or delegated CLI executors on one goal. Gives each lane a role, a host-resolved model tier, a disjoint file scope, a bounded brief, and a capped return, and fixes the merge and verification step before launch. Not for research-domain routing that owns .research, .paper, Zotero, Obsidian, or NotebookLM workflows; use research-hub-multi-ai for those.
 ---
 
 # agent-task-splitter (fan-out planner)
@@ -37,9 +37,9 @@ Write it before launching anything:
 
 | Lane | Role | Executor | Model tier | May write | Must not touch | Acceptance | Return | Depends on |
 |---|---|---|---|---|---|---|---|---|
-| L1 | delegated-executor | subagent in a worktree | cheap | `src/a/**` | everything else | `pytest tests/a -q` | summary + paths | none |
-| L2 | delegated-executor | CLI delegate | cheap | `docs/x.md` | `src/**` | link check passes | summary + paths | none |
-| L3 | reviewer | read-only subagent | strong | nothing | `**/*` | verdict with evidence | verdict + findings | L1, L2 |
+| L1 | delegated-executor | subagent in a worktree | host policy | `src/a/**` | everything else | `pytest tests/a -q` | summary + paths | none |
+| L2 | delegated-executor | CLI delegate | host policy | `docs/x.md` | `src/**` | link check passes | summary + paths | none |
+| L3 | reviewer | read-only subagent | review-capable | nothing | `**/*` | verdict with evidence | verdict + findings | L1, L2 |
 
 Rules:
 
@@ -47,10 +47,9 @@ Rules:
    `synthesizer`, defined in the
    [public contract](../../docs/public-harness-contract.md). The executor
    and model columns are host-adapter choices, not public plan fields.
-2. The orchestrator assigns the model tier; a lane never picks its own.
-   Mechanical, pattern-following work goes to a cheap tier. Review, verdicts,
-   root-cause analysis, security, governance, and anything ambiguous go to a
-   strong tier.
+2. Plan by role and capability. At launch the host resolves the model tier
+   under current policy, availability and explicit choices. Report conflicts
+   or unavailable choices. Never silently downgrade or waive independent review.
 3. Write scopes are disjoint. Two parallel writers never own the same file.
    If scopes might touch, isolate the writers or run them in sequence.
 4. Give each lane an objective acceptance criterion. Treat it as required
@@ -69,10 +68,12 @@ helps when a task could fit more than one role or DAG shape.
 Write down, before any lane starts:
 
 - who merges the results (normally the primary-agent) and in what order;
-- how to verify the combined result, including any required command;
+- how to verify the combined result, including any required command.
+  For shared data, plan a distinguishing input and expected downstream
+  outcome. Pass the actual producer output to the consumer. For example,
+  125 ms → 0.125 seconds → 125 ms catches unit or rounding errors hidden by zero.
 - which `agent-acceptance-gate` presets the merged diff will trigger;
-- commit boundaries: one reviewed commit per writing lane, or one commit
-  after the merged result passes. Read-only lanes need no commit.
+- any project-required commit boundaries. Lanes alone require no commit.
 
 ## Brief per lane
 

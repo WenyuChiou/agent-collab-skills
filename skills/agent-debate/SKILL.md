@@ -25,14 +25,16 @@ preference, or a decision an authorized human already made.
    for judging. Template: [references/debate_protocol.md](references/debate_protocol.md).
 2. Check that both reviewers are authorized to receive the packet and access
    its sources. Use only necessary material. Keep restricted data local.
-   Launch two `reviewer` lanes in parallel, one position each, both on a
-   strong model tier, both read-only, both with the same packet. Each argues
-   the strongest form of its side and cites evidence.
-3. State the round cap before launch and stop there. A rebuttal round, if
-   the cap allows one, answers the other side's strongest point. In harness
-   mode the policy's `max_cycles` limit sets the cap; evaluate the policy
-   before each reviewer spawn.
-4. A reviewer that changes its conclusion says so plainly; do not simulate
+   Require review capability under current host policy and explicit choices.
+3. State the authorized round cap before launch. Track remaining rounds
+   across resumes and stop when exhausted. In v2, `max_cycles` is a per-slice
+   checkpoint boundary. Advancing never renews debate rounds or goal limits.
+   In harness mode evaluate before each spawn and after every cycle. Require
+   `continue` and `spawn_allowed=true` to launch.
+4. Launch two independent read-only `reviewer` lanes with the same packet,
+   in parallel only within capacity. Each presents the strongest evidence for
+   one position. If the cap permits a rebuttal, address the opposing case.
+5. A reviewer that changes its conclusion says so plainly; do not simulate
    disagreement.
 
 ## Synthesis

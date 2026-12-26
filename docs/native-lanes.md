@@ -9,7 +9,7 @@ checkpoint and no `agent-collab` CLI. Other hosts map the roles their own way.
 | Role | Claude Code mechanism | Notes |
 |---|---|---|
 | `primary-agent` | The main session | Owns the lane table, the merge, verification, and the conversation with the user. |
-| `delegated-executor` | An Agent tool subagent with a pinned `model`; a Workflow `agent()` lane with its own `model` and `effort`; or an external CLI delegate driven by a brief file | Writers whose scopes might overlap get `isolation: "worktree"`. |
+| `delegated-executor` | An Agent tool subagent with a host-selected `model`; a Workflow `agent()` lane with its own `model` and `effort`; or an external CLI delegate driven by a brief file | Writers whose scopes might overlap get `isolation: "worktree"`. |
 | `reviewer` | A read-only subagent on a strong model | Never the author of the candidate it judges. |
 | `synthesizer` | The main session, or a subagent without search tools | Structures completed inputs only. |
 
@@ -36,11 +36,11 @@ checkpoint and no `agent-collab` CLI. Other hosts map the roles their own way.
 
 ## Model tiers
 
-The orchestrator pins each lane's model before launch; a lane never chooses
-its own. Mechanical lanes (pattern edits, scaffolds, bulk reads, measurement)
-run on a cheap tier. Review, acceptance verdicts, root-cause analysis,
-security, governance, and the final synthesis the user reads run on a strong
-tier. A lane's model is never switched silently after a failure.
+The host resolves each lane at launch using its current routing policy,
+the user's explicit choices and available capabilities. Economy is optional
+for mechanical work. Preserve required review capability and independence.
+If a required choice is unavailable, report the affected lane and keep it
+pending. Never silently change a model after failure.
 
 ## Return caps
 

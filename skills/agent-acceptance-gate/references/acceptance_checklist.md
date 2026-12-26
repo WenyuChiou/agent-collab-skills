@@ -45,6 +45,18 @@ Classify each declared criterion:
 - semantic/manual: mark pending until the named human or qualified reviewer
   records a decision.
 
+Reuse equivalent current evidence. Choose only examples relevant to the claim.
+
+- **Export or cache refresh.** In an isolated, repeatable fixture, change one
+  input with a known effect. Run the same entry point and read the requested
+  output path again. For a sum, [4, 3] → [4, 9] should change 7 to 13.
+  Identical input may reuse valid output. Never replay live side effects,
+  spend money or edit frozen inputs for this check.
+- **Red/green regression.** Name the case and expected symptom. Verify the
+  same test failed on that symptom before the fix and actually ran and passed
+  afterward. Setup errors, unrelated assertions, skips and filtered cases leave
+  that demonstration unverified. Preserve other required failures separately.
+
 If a criterion cannot be translated safely, record `manual check required`.
 Never infer PASS.
 
