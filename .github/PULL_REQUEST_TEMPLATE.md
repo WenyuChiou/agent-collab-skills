@@ -22,7 +22,7 @@ PR or issue:
 ## Checklist
 
 - [ ] `python -m pytest tests/ -q` passes locally
-- [ ] If a skill was added or removed: manifests, both READMEs, install scripts, and `tests/test_catalog.py` agree on the skill inventory (active skills and redirect stubs), `python scripts/check_skill_contracts.py` passes, or the approved migration is documented
+- [ ] If a skill was added or removed: manifests, both READMEs, install scripts, and `tests/test_catalog.py` agree on the skill inventory, `python scripts/check_skill_contracts.py` passes, or the approved migration is documented
 - [ ] If schema or trigger phrases changed: README + bundle README regenerated, examples in SKILL.md still match
 - [ ] CONTRIBUTING.md updated if the interop contract changed
 - [ ] `.github` contributor templates contain no stale provider routing or skill counts

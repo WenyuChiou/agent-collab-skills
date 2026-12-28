@@ -7,11 +7,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = {
     "agent-task-splitter",
-    "agent-context-budget",
-    "agent-plan-act-reflect",
-    "agent-output-reconciler",
-    "agent-debate",
-    "agent-shared-memory",
     "agent-acceptance-gate",
 }
 ROLES = {"primary-agent", "delegated-executor", "reviewer", "synthesizer"}

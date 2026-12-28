@@ -8,8 +8,10 @@ single-turn work does not cover.
 - before two or more lanes (subagents, workflow lanes, delegates) run on one
   goal: `agent-task-splitter`;
 - for a signed human gate, parallel or background lanes, or when a result or handoff
-  would crowd the primary context: `agent-context-budget`;
-- when a consequential decision has two plausible options: `agent-debate`;
+  would crowd the primary context: the [context budget](../skills/agent-task-splitter/references/context-budget.md) page of
+  `agent-task-splitter`;
+- when a consequential decision has two plausible options: the
+  [debate](../skills/agent-acceptance-gate/references/debate.md) page of `agent-acceptance-gate`;
 - when combining independent reviews or lane output, or before committing
   or pushing a diff that triggers a preset: `agent-acceptance-gate`.
 

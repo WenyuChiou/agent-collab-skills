@@ -61,21 +61,21 @@ def test_skill_contracts_use_canonical_policy_without_numeric_defaults():
         for pattern in numeric_default_patterns:
             assert pattern not in text, f"{skill}: duplicated policy value {pattern}"
 
-    budget = (ROOT / "skills" / "agent-context-budget" / "SKILL.md").read_text(
+    budget = (ROOT / "skills" / "agent-task-splitter" / "references" / "context-budget.md").read_text(
         encoding="utf-8"
     )
     par = (
-        ROOT / "skills" / "agent-context-budget" / "references" / "harness-loop.md"
+        ROOT / "skills" / "agent-task-splitter" / "references" / "harness-loop.md"
     ).read_text(encoding="utf-8")
     assert "agent-collab policy evaluate" in budget
     assert "agent-collab policy evaluate" in par
 
 
 def test_scratch_and_memory_contracts_are_explicit():
-    splitter = (ROOT / "skills" / "agent-task-splitter" / "SKILL.md").read_text(
+    splitter = (ROOT / "skills" / "agent-task-splitter" / "references" / "full-guide.md").read_text(
         encoding="utf-8"
     )
-    memory = (ROOT / "skills" / "agent-context-budget" / "SKILL.md").read_text(
+    memory = (ROOT / "skills" / "agent-task-splitter" / "references" / "context-budget.md").read_text(
         encoding="utf-8"
     )
     assert "scratch" in splitter.lower()
@@ -86,7 +86,7 @@ def test_scratch_and_memory_contracts_are_explicit():
 
 def test_acceptance_presets_parse_and_are_discoverable():
     skill_text = (
-        ROOT / "skills" / "agent-acceptance-gate" / "SKILL.md"
+        ROOT / "skills" / "agent-acceptance-gate" / "references" / "full-guide.md"
     ).read_text(encoding="utf-8")
     names = {
         "multi-locale-mirror-sync",

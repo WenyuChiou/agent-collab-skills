@@ -12,7 +12,7 @@
   "plugins": [
     {
       "name": "agent-collab-workspace",
-      "description": "4 multi-agent collaboration skills: fan-out planner, context budget with proposal-only memory, debate, and an acceptance gate that reconciles lane output; 3 redirect stubs remain until 0.7.0.",
+      "description": "2 multi-agent collaboration skills: a fan-out planner and an acceptance gate that reconciles lane output. Context budget, debate and harness mode are reference pages inside them.",
       "category": "productivity",
       "homepage": "https://github.com/WenyuChiou/agent-collab-skills",
       "version": "0.6.0",

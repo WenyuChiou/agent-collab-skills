@@ -152,7 +152,7 @@ into a repository-owned evidence path.
 
 ## Modes and report
 
-Formerly the body of `agent-shared-memory` (merged into `agent-context-budget`
+Formerly the body of `agent-shared-memory` (merged into [context budget](context-budget.md)
 in 0.6.0).
 
 - **Read**: return current decisions (following supersedes references),

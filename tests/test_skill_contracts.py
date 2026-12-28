@@ -42,8 +42,8 @@ def test_repository_skills_pass(checker):
 def test_gate_description_must_keep_preset_trigger(checker, skills_copy):
     _rewrite(
         skills_copy / "agent-acceptance-gate" / "SKILL.md",
-        "two or more locale variants of one file stem, adds",
-        "two or more variants of one file stem, adds",
+        "two or more language versions of a file, adds",
+        "two or more versions of a file, adds",
     )
     errors = checker.check()
     assert any("multi-locale-mirror-sync.yml" in e and "description" in e for e in errors)
@@ -56,24 +56,14 @@ def test_preset_file_without_table_row_fails(checker, skills_copy):
     assert any("preset table" in e for e in errors)
 
 
-def test_stub_must_name_removal_release_and_target(checker, skills_copy):
-    _rewrite(
-        skills_copy / "agent-shared-memory" / "SKILL.md",
-        "removed in 0.7.0",
-        "removed later",
-    )
-    errors = checker.check()
-    assert any("agent-shared-memory" in e and "0.7.0" in e for e in errors)
-
-
 def test_unquoted_colon_in_description_fails(checker, skills_copy):
     _rewrite(
-        skills_copy / "agent-debate" / "SKILL.md",
-        "and you are about to pick one.",
-        "and you are about to pick one: now.",
+        skills_copy / "agent-task-splitter" / "SKILL.md",
+        "delegate CLIs on one goal.",
+        "delegate CLIs on one goal: now.",
     )
     errors = checker.check()
-    assert any("agent-debate" in e and "YAML" in e for e in errors)
+    assert any("agent-task-splitter" in e and "YAML" in e for e in errors)
 
 
 @pytest.mark.parametrize("phrase", ["the user asks", "a user asks", "a user requests"])
@@ -90,8 +80,8 @@ def test_user_request_only_description_fails(checker, skills_copy, phrase):
 def test_terms_match_whole_words_only(checker, skills_copy):
     _rewrite(
         skills_copy / "agent-acceptance-gate" / "SKILL.md",
-        "returns PASS, CONDITIONAL PASS, or FAIL with evidence.",
-        "returns a bypass note or a failure note with evidence.",
+        "returns PASS, CONDITIONAL PASS or FAIL.",
+        "returns a bypass note or a failure note.",
     )
     errors = checker.check()
     assert any("'PASS'" in e for e in errors)
@@ -100,30 +90,26 @@ def test_terms_match_whole_words_only(checker, skills_copy):
 
 def test_yaml_comment_marker_in_description_fails(checker, skills_copy):
     _rewrite(
-        skills_copy / "agent-debate" / "SKILL.md",
-        "and you are about to pick one.",
-        "and you are about to pick one #now.",
+        skills_copy / "agent-task-splitter" / "SKILL.md",
+        "delegate CLIs on one goal.",
+        "delegate CLIs on one goal #now.",
     )
     errors = checker.check()
-    assert any("agent-debate" in e and "comment" in e for e in errors)
+    assert any("agent-task-splitter" in e and "comment" in e for e in errors)
 
 
-def test_redirect_must_link_to_its_actual_target(checker, skills_copy):
-    # The description still names the correct skill, but following the link would run another.
-    _rewrite(
-        skills_copy / "agent-output-reconciler" / "SKILL.md",
-        "../agent-acceptance-gate/SKILL.md",
-        "../agent-debate/SKILL.md",
-    )
-    assert any("agent-output-reconciler: redirect link" in e for e in checker.check())
-
-
-def test_budget_discovery_and_signed_gate(checker):
-    text = (checker.SKILLS / "agent-context-budget" / "SKILL.md").read_text(encoding="utf-8")
-    description = checker._frontmatter(text)["description"]
-    assert "signed human gate" in description
-    assert "cheap model tier" not in description
-    assert "max_child_result_words" in text
+def test_short_skills_route_to_harness_mode_and_moved_pages(checker):
+    for name in checker.ACTIVE:
+        text = (checker.SKILLS / name / "SKILL.md").read_text(encoding="utf-8")
+        assert "](references/full-guide.md)" in text
+        for trigger in ("AGENT_COLLAB_POLICY", "unattended", "spans sessions", "resume", "signed human gate"):
+            assert trigger in text
+    splitter = checker.SKILLS / "agent-task-splitter"
+    assert "](references/context-budget.md)" in (splitter / "SKILL.md").read_text(encoding="utf-8")
+    budget = (splitter / "references" / "context-budget.md").read_text(encoding="utf-8")
+    assert "max_child_result_words" in budget
+    gate = (checker.SKILLS / checker.GATE / "SKILL.md").read_text(encoding="utf-8")
+    assert "](references/debate.md)" in gate and "](presets/)" in gate
 
 
 def test_frontier_checks_require_current_evidence(checker):
@@ -152,8 +138,8 @@ def test_plan_example_matches_task_packet_paths(checker):
 
 
 def test_debate_cap_survives_slice_advance(checker):
-    debate = checker.SKILLS / "agent-debate"
-    for page in ("SKILL.md", "references/debate_protocol.md"):
+    debate = checker.SKILLS / checker.GATE / "references"
+    for page in ("debate.md", "debate_protocol.md"):
         text = " ".join((debate / page).read_text(encoding="utf-8").split())
         assert "per-slice" in text
         assert "remaining rounds" in text

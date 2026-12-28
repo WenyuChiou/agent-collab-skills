@@ -5,15 +5,14 @@ Route by collaboration need, not by provider name.
 | Scenario | Skill | Evidence produced |
 |---|---|---|
 | About to run two or more subagents, workflow lanes, or delegates on one goal | `agent-task-splitter` | lane table and capped briefs (native); schema-v2 plan and task packets (harness) |
-| Launching parallel or background lanes, handling a signed human gate or preparing a large handoff | `agent-context-budget` | capped returns, primer, checkpoint handoff |
-| A durable decision may be useful later | `agent-context-budget` (Durable decisions) | memory proposal, never a direct canonical write |
-| An unattended multi-cycle loop under a configured policy | `agent-context-budget` ([harness loop](../skills/agent-context-budget/references/harness-loop.md)) | cycle evidence and PolicyDecision |
-| A consequential trade-off has two plausible positions | `agent-debate` | opposed reviews and a pending human decision |
+| Launching parallel or background lanes, handling a signed human gate or preparing a large handoff | `agent-task-splitter` ([context budget](../skills/agent-task-splitter/references/context-budget.md)) | capped returns, primer, checkpoint handoff |
+| A durable decision may be useful later | `agent-task-splitter` ([context budget](../skills/agent-task-splitter/references/context-budget.md), Durable decisions) | memory proposal, never a direct canonical write |
+| An unattended multi-cycle loop under a configured policy | `agent-task-splitter` ([harness loop](../skills/agent-task-splitter/references/harness-loop.md)) | cycle evidence and PolicyDecision |
+| A consequential trade-off has two plausible positions | `agent-acceptance-gate` ([debate](../skills/agent-acceptance-gate/references/debate.md)) | opposed reviews and a pending human decision |
 | Combining independent reviews or lane output, or preparing to commit locale variants, catalog entries or frontier-model benchmark, release date or license claims | `agent-acceptance-gate` | concise verdict and evidence, with an immutable record in harness mode |
 
-`agent-output-reconciler`, `agent-shared-memory`, and `agent-plan-act-reflect`
-are redirect stubs in 0.6.0 and are removed in 0.7.0; see
-[migration 0.6](migration-0.6.md).
+The five skill names used before this change are listed with their new places
+in the [changelog](../CHANGELOG.md).
 
 ## Role adapters
 
