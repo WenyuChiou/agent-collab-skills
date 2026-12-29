@@ -6,12 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-Skill text and marketplace listing only; the `agent-collab` CLI, schemas,
-exit codes, and policy/checkpoint semantics are unchanged.
+## [0.7.0] - 2026-12-28
+
+Skill text, the marketplace listing, and one fix in the `agent-collab` harness.
+CLI commands, schemas, exit codes, and policy semantics are unchanged.
 
 ### Removed
 
-- The bundle goes from seven skills to two. No text is lost; the long versions
+- The bundle goes from seven skills to two, and the redirect stubs are gone.
+  Replace the former names in prompts, plans, and docs. No text is lost; the long versions
   load only when needed:
 
   | Former skill | Now |
@@ -21,15 +24,24 @@ exit codes, and policy/checkpoint semantics are unchanged.
   | `agent-debate` | `agent-acceptance-gate/references/debate.md` |
   | `agent-output-reconciler` | `agent-acceptance-gate` |
 
-  To go back, revert this change; no data or schema is affected.
+  Context budget and debate no longer trigger on their own; they load when one
+  of the two skills points to them.
+
+  To go back, pin the plugin source or a checkout to commit `06ad8ae`, the last
+  state with seven skills; no data or schema is affected.
 
 ### Changed
 
 - Both remaining `SKILL.md` files are under 2 KB. Their long versions moved to
   `references/full-guide.md`. On the maintainer's offline benchmark (3 tasks,
   one Claude model) the short text scored the same as the released 0.6.0 text.
-  The unreleased edits listed below, and the rules on harness mode, sharing,
+  The other edits in this release, and the rules on harness mode, sharing,
   verdicts and separate review lanes in the short text, were not in that test.
+- The `fact-check-frontier-models` preset no longer has a fixed list of blocked
+  model names. A named model passes only when a current first-party source
+  supports it.
+- When picking a model for a lane, the host's policy and the user's choice come
+  before the cheap/strong rule.
 
 ### Added
 
@@ -46,6 +58,13 @@ exit codes, and policy/checkpoint semantics are unchanged.
   distinguishes required and optional reviewers. Native review uses in-session
   briefs. Material contradictions block the affected claim in either mode.
 - Check sharing scope before delegation and defer incomplete debates.
+- `docs/native-lanes.md` covers the Antigravity IDE as a second host.
+
+### Fixed
+
+- Goal transition receipts record only the evidence references newly accepted
+  at that transition. Histories with older, cumulative receipts still load; see
+  `docs/migration-0.5.md`.
 
 ## [0.6.0] - 2026-10-16
 
