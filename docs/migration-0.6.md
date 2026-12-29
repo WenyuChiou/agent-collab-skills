@@ -1,5 +1,9 @@
 # Migration to 0.6
 
+> 0.7.0 reduces the bundle to two skills, `agent-task-splitter` and
+> `agent-acceptance-gate`. For the names used below, see the table under 0.7.0
+> in [CHANGELOG.md](../CHANGELOG.md).
+
 0.6.0 fits the skills to how multi-agent work is actually run: an in-session
 fan-out of subagents, workflow lanes, and CLI delegates, followed by one check
 of the merged result. It changes skill text only. The `agent-collab` CLI,

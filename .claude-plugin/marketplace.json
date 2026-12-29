@@ -7,7 +7,7 @@
   },
   "metadata": {
     "description": "Practical skills for bounded multi-agent work without losing state, hiding failed results, or shipping without evidence and human authorization.",
-    "version": "0.6.0"
+    "version": "0.7.0"
   },
   "plugins": [
     {
@@ -15,7 +15,7 @@
       "description": "2 multi-agent collaboration skills: a fan-out planner and an acceptance gate that reconciles lane output. Context budget, debate and harness mode are reference pages inside them.",
       "category": "productivity",
       "homepage": "https://github.com/WenyuChiou/agent-collab-skills",
-      "version": "0.6.0",
+      "version": "0.7.0",
       "strict": true,
       "source": {
         "source": "url",

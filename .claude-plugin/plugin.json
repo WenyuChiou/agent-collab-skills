@@ -1,7 +1,7 @@
 {
   "name": "agent-collab-workspace",
   "description": "2 provider-neutral skills: a fan-out planner and an acceptance gate that reconciles lane output. Context budget, debate and harness mode are reference pages inside them.",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "author": {
     "name": "Wenyu Chiou"
   },
