@@ -38,14 +38,11 @@ flowchart LR
 | Skill | 使用時機 | 職責 |
 |---|---|---|
 | `agent-task-splitter` | 即將針對同一目標啟動 2 個以上 subagent、workflow lane 或 delegate | 啟動前先定義一張 lane 表：角色、model 等級、互不重疊的可寫路徑、有界任務書與合併驗收步驟。 |
-| `agent-context-budget` | 啟動平行／背景通道，或輸出／handoff 超過簡短摘要 | 限制回傳大小（摘要內嵌、細節給路徑）、遵循宿主路由與明確指定的模型選擇，將重要決策寫為 proposal。 |
-| `agent-debate` | 重大決策有兩個都合理的選項 | 由兩位立場對立的 reviewer 檢視相同證據並訂明回合上限；綜合結論交給人類裁決，不以投票決定事實。 |
 | `agent-acceptance-gate` | 彙整獨立審查或委派結果，或準備 commit／push 多語文件、catalog 或前沿模型宣稱 | 先說明 PASS／CONDITIONAL PASS／FAIL、關鍵證據與未解問題。審查紀錄保留失敗情形與完整檢查結果。 |
 
 委派前先確認每位接收者獲准存取哪些資料。缺少必要審查時，相關主張無法通過驗收。若只缺少選配審查，最多只能給 CONDITIONAL PASS。
 
-轉址 stub（將於 `0.7.0` 移除，見 [0.6 遷移指南](docs/migration-0.6.md)）：
-`agent-output-reconciler` → `agent-acceptance-gate`；`agent-shared-memory` → `agent-context-budget`；`agent-plan-act-reflect` → 已併入 `agent-context-budget`。
+兩個主題從獨立 skill 改成這兩個 skill 裡的參考頁：[context budget](skills/agent-task-splitter/references/context-budget.md)（回傳大小、handoff、重要決策）與 [debate](skills/agent-acceptance-gate/references/debate.md)（兩位立場對立的 reviewer）。各個舊 skill 的去處見 [changelog](CHANGELOG.md)。
 
 ## 快速安裝
 

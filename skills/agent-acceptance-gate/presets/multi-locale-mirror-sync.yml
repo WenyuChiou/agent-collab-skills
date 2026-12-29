@@ -12,7 +12,7 @@ description: |
 # table by scripts/check_skill_contracts.py.
 trigger:
   situation: "a diff touches two or more locale variants of one file stem"
-  description_keyword: "locale"
+  description_keyword: "language versions"
 
 invocation_param:
   files:

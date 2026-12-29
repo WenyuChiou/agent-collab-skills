@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that skill descriptions, redirect stubs, and gate presets agree.
+"""Check that skill descriptions and gate presets agree.
 
 Standard library only. Exit code 0 when every check passes, 1 otherwise.
 
@@ -15,27 +15,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills"
 GATE = "agent-acceptance-gate"
-STUB_REMOVAL_VERSION = "0.7.0"
 
 # Active skills: SKILL.md byte cap and terms the description must contain so it
 # fires on the situation (about to fan out, about to commit), not only on a
 # user request.
 ACTIVE = {
-    "agent-task-splitter": (8192, ("subagents", "model tier", "disjoint", "merge")),
-    "agent-context-budget": (7168, ("subagents", "summary", "signed human gate", "unattended loop")),
-    "agent-debate": (4608, ("two plausible", "round cap")),
-    GATE: (8192, ("commit or push", "subagent", "release dates", "licenses", "PASS", "FAIL")),
+    "agent-task-splitter": (2560, ("subagents", "own files", "model", "merge")),
+    GATE: (2560, ("commit or push", "subagents", "benchmark", "license", "PASS", "FAIL")),
 }
-
-# Redirect stubs kept for one release: stub name -> skill that replaces it.
-STUBS = {
-    "agent-output-reconciler": GATE,
-    "agent-shared-memory": "agent-context-budget",
-    "agent-plan-act-reflect": "agent-context-budget",
-}
-STUB_MAX_BYTES = 1536
-# The loop alias links directly to its replacement reference.
-STUB_PAGES = {"agent-plan-act-reflect": "references/harness-loop.md"}
 
 PRESET_ROW = re.compile(r"^\|\s*(.+?)\s*\|\s*`([a-z0-9-]+)`\s*\|\s*$")
 REQUEST_ONLY = re.compile(
@@ -89,7 +76,7 @@ def _check_frontmatter(name: str, text: str, errors: list[str]) -> str:
 def check() -> list[str]:
     errors: list[str] = []
     found = {p.parent.name for p in SKILLS.glob("*/SKILL.md")}
-    expected = set(ACTIVE) | set(STUBS)
+    expected = set(ACTIVE)
     if found != expected:
         errors.append(
             f"skill directories {sorted(found)} != expected {sorted(expected)}"
@@ -110,23 +97,6 @@ def check() -> list[str]:
         if REQUEST_ONLY.search(description):
             errors.append(f"{name}: description waits for a user request")
 
-    for name, target in STUBS.items():
-        path = SKILLS / name / "SKILL.md"
-        if not path.exists():
-            continue
-        text = path.read_text(encoding="utf-8")
-        size = len(text.encode("utf-8"))
-        description = _check_frontmatter(name, text, errors)
-        if size > STUB_MAX_BYTES:
-            errors.append(f"{name}: stub is {size} bytes (cap {STUB_MAX_BYTES})")
-        if STUB_REMOVAL_VERSION not in description:
-            errors.append(f"{name}: stub description must name removal in {STUB_REMOVAL_VERSION}")
-        page = STUB_PAGES.get(name, "SKILL.md")
-        if f"](../{target}/{page})" not in text or not (SKILLS / target / page).is_file():
-            errors.append(f"{name}: redirect link must point to {target}/{page}")
-        if target not in ACTIVE:
-            errors.append(f"{name}: stub target {target} is not an active skill")
-
     for path in sorted(SKILLS.glob("*/SKILL.md")) + sorted(SKILLS.glob("*/references/*.md")):
         if "gemini" in path.read_text(encoding="utf-8").lower():
             errors.append(f"{path.relative_to(ROOT)}: mentions the archived Gemini lane")
@@ -138,10 +108,11 @@ def check() -> list[str]:
 def _check_presets() -> list[str]:
     errors: list[str] = []
     gate_text = (SKILLS / GATE / "SKILL.md").read_text(encoding="utf-8")
+    guide_text = (SKILLS / GATE / "references" / "full-guide.md").read_text(encoding="utf-8")
     description = (_frontmatter(gate_text) or {}).get("description", "").lower()
     table = {
         match.group(2): match.group(1)
-        for match in map(PRESET_ROW.match, gate_text.replace("\r\n", "\n").splitlines())
+        for match in map(PRESET_ROW.match, guide_text.replace("\r\n", "\n").splitlines())
         if match
     }
     presets = sorted((SKILLS / GATE / "presets").glob("*.yml"))
@@ -173,7 +144,7 @@ def main() -> int:
     for error in errors:
         print(f"FAIL {error}")
     if not errors:
-        print(f"OK {len(ACTIVE)} active skills, {len(STUBS)} redirect stubs, presets in sync")
+        print(f"OK {len(ACTIVE)} active skills, presets in sync")
     return 1 if errors else 0
 
 

@@ -2,8 +2,8 @@
 
 Agent Collab has two public surfaces that must move together:
 
-1. the skills under `skills/` (four active skills and, until 0.7.0, three
-   redirect stubs);
+1. the skills under `skills/` (two active skills; long versions are in
+   each skill's `references/`);
 2. the `agent-collab-harness` Python package and `agent-collab` CLI.
 
 ## Contracts
@@ -37,8 +37,8 @@ Every `SKILL.md` must:
 - avoid provider-specific routing in the public contract.
 
 Run `python scripts/check_skill_contracts.py`. It checks frontmatter, size
-caps, situational description terms, redirect stubs, and that every gate
-preset's `trigger` matches the gate description and preset table.
+caps, situational description terms, and that every gate preset's `trigger`
+matches the gate description and the preset table in its full guide.
 
 ## Package changes
 

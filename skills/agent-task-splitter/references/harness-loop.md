@@ -5,7 +5,7 @@ removed in 0.7.0). Use it only for an unattended, multi-cycle loop under a
 configured `agent-collab` policy. Ordinary in-session iteration, such as
 editing until the tests pass with the user present, needs no skill.
 
-A correction loop revises one candidate against evidence. `agent-debate`
+A correction loop revises one candidate against evidence. [Debate](../../agent-acceptance-gate/references/debate.md)
 compares genuinely consequential alternatives; it is not a loop.
 
 ## Preconditions

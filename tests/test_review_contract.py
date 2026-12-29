@@ -27,7 +27,7 @@ def _table(path, heading):
 
 
 def test_reviewer_failure_and_conflict_verdicts():
-    outcomes = _table(GATE / "SKILL.md", "Review outcome")
+    outcomes = _table(GATE / "references/full-guide.md", "Review outcome")
     for event in ("Missing", "null", "failed", "declined", "cancelled",
                   "timed out", "Incomplete evidence", "Unresolved contradiction"):
         matches = [row for name, row in outcomes.items() if event in name]
@@ -59,9 +59,9 @@ def test_native_review_has_no_harness_prerequisites():
 
 
 @pytest.mark.parametrize("path", [
-    SPLITTER / "SKILL.md",
+    SPLITTER / "references/full-guide.md",
     SPLITTER / "references/harness-plan.md",
-    GATE / "SKILL.md",
+    GATE / "references/full-guide.md",
 ])
 def test_producer_and_consumer_require_both_types_of_evidence(path):
     text = " ".join(_text(path).lower().split())
@@ -70,18 +70,19 @@ def test_producer_and_consumer_require_both_types_of_evidence(path):
 
 
 def test_check_sharing_scope_before_briefing_and_review():
-    splitter = _text(SPLITTER / "SKILL.md").split("    # Lane <id>")[0]
-    budget = _text(SKILLS / "agent-context-budget/SKILL.md").split("## Before context")[0]
+    splitter = _text(SPLITTER / "references/full-guide.md").split("    # Lane <id>")[0]
+    budget = _text(SPLITTER / "references/context-budget.md").split("## Before context")[0]
     for text in (splitter, budget):
         for term in ("authorization", "recipient", "workspace", "secrets", "local"):
             assert term in text
-    debate = _text(SKILLS / "agent-debate/SKILL.md")
+    debate = _text(GATE / "references/debate.md")
     assert debate.index("authorized to receive") < debate.index("Launch two")
     assert "defer the recommendation" in debate
+    assert "every file it can reach; never secrets" in _text(SPLITTER / "SKILL.md")
 
 
 def test_short_user_verdict_keeps_limitations_and_next_step_ahead_of_audit():
-    output = _text(GATE / "SKILL.md").split("## Output\n")[1]
+    output = _text(GATE / "references/full-guide.md").split("## Output\n")[1]
     summary, record = output.split("### User summary\n")[1].split("### Acceptance record")
     assert "uncertain" in summary and "next check" in summary
     assert "failed reviews" in summary and "safety concerns" in summary

@@ -9,6 +9,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Skill text and marketplace listing only; the `agent-collab` CLI, schemas,
 exit codes, and policy/checkpoint semantics are unchanged.
 
+### Removed
+
+- The bundle goes from seven skills to two. No text is lost; the long versions
+  load only when needed:
+
+  | Former skill | Now |
+  |---|---|
+  | `agent-context-budget`, `agent-shared-memory` | `agent-task-splitter/references/context-budget.md` |
+  | `agent-plan-act-reflect` | `agent-task-splitter/references/harness-loop.md` |
+  | `agent-debate` | `agent-acceptance-gate/references/debate.md` |
+  | `agent-output-reconciler` | `agent-acceptance-gate` |
+
+  To go back, revert this change; no data or schema is affected.
+
+### Changed
+
+- Both remaining `SKILL.md` files are under 2 KB. Their long versions moved to
+  `references/full-guide.md`. On the maintainer's offline benchmark (3 tasks,
+  one Claude model) the short text scored the same as the released 0.6.0 text.
+  The unreleased edits listed below, and the rules on harness mode, sharing,
+  verdicts and separate review lanes in the short text, were not in that test.
+
 ### Added
 
 - The marketplace lists `aim-higher`, a separate and optional planning skill

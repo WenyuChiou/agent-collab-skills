@@ -1,7 +1,4 @@
----
-name: agent-context-budget
-description: Use when launching parallel or background subagents, preparing a long handoff or result (roughly 2 KB), proposing a durable decision, handling a signed human gate, or coordinating an unattended loop. Keep a short summary and evidence paths, propose durable decisions and preserve context across checkpoints.
----
+> Formerly the separate skill `agent-context-budget`. Read it when the parent skill points here.
 
 # agent-context-budget
 
@@ -33,7 +30,7 @@ raw scientific evidence, or security findings.
   of starting a fresh one.
 
 Host mechanics (parallel calls, background runs, per-lane model, return
-schemas) are in [native lanes](../../docs/native-lanes.md).
+schemas) are in [native lanes](../../../docs/native-lanes.md).
 
 ## What goes into a brief
 
@@ -81,7 +78,7 @@ applying an approved proposal needs the signed approval of harness mode.
   executors never receive the signing key.
 
 Full schema and apply rules:
-[references/coord_memory_schema.md](references/coord_memory_schema.md).
+[coord_memory_schema.md](coord_memory_schema.md).
 
 ## Harness mode
 
@@ -118,10 +115,10 @@ tools, runs unattended, must resume, or needs a signed human gate.
    human-controlled execution instead.
 
 Multi-cycle loop rules (retry counting, failure identity, no-progress cycles)
-are in [references/harness-loop.md](references/harness-loop.md).
+are in [harness-loop.md](harness-loop.md).
 
 Outputs (scratch by default): `.coord/context_<NNN>.md` (shape in
-[references/harness-loop.md](references/harness-loop.md)),
+[harness-loop.md](harness-loop.md)),
 `.coord/session_primer.md`, and the updated checkpoint. Promote a checkpoint
 snapshot only when the repository needs it for resume, shipping, or
 acceptance evidence. Agent boundaries do not imply commits.

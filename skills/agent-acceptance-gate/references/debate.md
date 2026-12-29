@@ -1,7 +1,4 @@
----
-name: agent-debate
-description: Use when a consequential decision has two plausible, materially different options and you are about to pick one. Runs two opposed reviewers on the same evidence with a stated round cap, then hands the human a synthesis that names the deciding evidence.
----
+> Formerly the separate skill `agent-debate`. Read it when the parent skill points here.
 
 # agent-debate
 
@@ -22,7 +19,7 @@ preference, or a decision an authorized human already made.
 
 1. Write one evidence packet: the decision and who owns it, the two
    positions as testable statements, shared evidence paths, and the criteria
-   for judging. Template: [references/debate_protocol.md](references/debate_protocol.md).
+   for judging. Template: [debate_protocol.md](debate_protocol.md).
 2. Check that both reviewers are authorized to receive the packet and access
    its sources. Use only necessary material. Keep restricted data local.
    Require review capability under current host policy and explicit choices.
@@ -55,7 +52,7 @@ The primary-agent, or a separate `synthesizer` with no search tools, writes:
 
 Nothing is implemented and no canonical memory changes until the human
 decides. If the outcome is worth keeping, write a memory proposal as described
-in `agent-context-budget`.
+in [context budget](../../agent-task-splitter/references/context-budget.md).
 
 ## Prohibitions
 
