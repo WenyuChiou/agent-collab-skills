@@ -62,8 +62,10 @@ Or run `scripts/install-all.sh` / `scripts/install-all.ps1`. Optionally pair wit
 
 Distribution: `agent-collab-harness` · Import: `agent_collab_harness` · CLI: `agent-collab`
 
+The package is not on PyPI. Install it from this repository; do not use a package of the same name from PyPI.
+
 ```bash
-python -m pip install agent-collab-harness
+python -m pip install "git+https://github.com/WenyuChiou/agent-collab-skills@v0.7.0"
 agent-collab policy validate --policy "$AGENT_COLLAB_POLICY" --json
 agent-collab checkpoint validate --checkpoint .coord/checkpoint.json --json
 agent-collab policy evaluate --policy "$AGENT_COLLAB_POLICY" --checkpoint .coord/checkpoint.json --json

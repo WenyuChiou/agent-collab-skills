@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Both READMEs install the harness package from this repository. They told
+  readers to install it from PyPI, where it is not published.
+
 ## [0.7.0] - 2026-12-28
 
 Skill text, the marketplace listing, and one fix in the `agent-collab` harness.
