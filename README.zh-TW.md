@@ -62,8 +62,10 @@ claude plugin install agent-collab-workspace@agent-collab-skills
 
 套件：`agent-collab-harness` · 匯入：`agent_collab_harness` · 指令：`agent-collab`
 
+這個套件沒有放在 PyPI。請從本 repo 安裝，不要安裝 PyPI 上的同名套件。
+
 ```bash
-python -m pip install agent-collab-harness
+python -m pip install "git+https://github.com/WenyuChiou/agent-collab-skills@v0.7.0"
 agent-collab policy validate --policy "$AGENT_COLLAB_POLICY" --json
 agent-collab checkpoint validate --checkpoint .coord/checkpoint.json --json
 agent-collab policy evaluate --policy "$AGENT_COLLAB_POLICY" --checkpoint .coord/checkpoint.json --json
